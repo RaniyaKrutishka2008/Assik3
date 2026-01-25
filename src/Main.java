@@ -1,26 +1,22 @@
-import java.sql.*;
+import controllers.UserController;
+import data.PostgreeDB;
+import data.interfaces.IDB;
+import repositories.UserRepository;
+import repositories.interfaces.IURepository;
 
-public static void main(String[] args) {
-    String connectionUrl = "jbdc:postgresql://localhost:5432/OOP_Assik3";
-    Connection con = null;
-    ResultSet rs = null;
-    Statement stmt = null;
-    try {
-        Class.forName("org.postgresql.Driver");
-        con = DriverManager.getConnection(connectionUrl, "postgres", "123456789");
-        stmt = con.createStatement();
-        rs = stmt.executeQuery("SELECT * FROM \"Users\"");
-        while (rs.next())
-            System.out.println(rs.getInt("id") + " "
-                    + rs.getString("name") + " " + rs.getString("surname"));
-    } catch (Exception e) {
-        System.out.println("Exception occurred!");
-    } finally {
-        try {
-             con.close();
-        }catch (Exception e){
-            System.out.println("Finished!");
-        }
+public class Main {
+    public static void main(String[] args) {
+
+        String url = "jdbc:postgresql://localhost:5432";
+        String user = "postgres";
+        String password = "123456789";
+        String dbName = "OOP_Assik3";
+
+        IDB db = new PostgreeDB(url, user, password, dbName);
+        IURepository repo = new UserRepository(db);
+        UserController controller = new UserController(repo);
+
+        MyApplication app = new MyApplication(controller);
+        app.start();
     }
-    System.out.println("Finished!");
 }
